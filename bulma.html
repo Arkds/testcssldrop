@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Demo Bulma</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bulma -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <!-- Iconos (opcional) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar is-white" role="navigation" aria-label="main navigation">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="#"><strong>A1</strong></a>
+      <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navMain">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </a>
+    </div>
+
+    <div id="navMain" class="navbar-menu">
+      <div class="navbar-start">
+        <a class="navbar-item is-active">Inicio</a>
+        <a class="navbar-item">Cursos</a>
+        <a class="navbar-item">Contacto</a>
+      </div>
+      <div class="navbar-end">
+        <div class="navbar-item">
+          <div class="buttons">
+            <a class="button is-primary"><strong>Registrarse</strong></a>
+            <a class="button is-light">Ingresar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero is-link is-medium">
+    <div class="hero-body">
+      <p class="title">Plataforma de Cursos</p>
+      <p class="subtitle">Diseño moderno con Bulma</p>
+      <div class="buttons">
+        <a class="button is-light">Explorar</a>
+        <a class="button is-white is-outlined" id="openModal"><span class="icon"><i class="fas fa-play"></i></span><span>Ver demo</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARDS -->
+  <section class="section">
+    <div class="container">
+      <h2 class="title is-4">Populares</h2>
+      <div class="columns is-multiline">
+        <div class="column is-4">
+          <div class="card">
+            <div class="card-image">
+              <figure class="image is-4by3"><img src="https://picsum.photos/640/480?1" alt=""></figure>
+            </div>
+            <div class="card-content">
+              <p class="title is-5">Extintores</p>
+              <p class="content is-size-6">Normas y uso correcto de extintores.</p>
+              <a class="button is-link is-light is-fullwidth">Ver más</a>
+            </div>
+          </div>
+        </div>
+        <div class="column is-4">
+          <div class="card">
+            <div class="card-image">
+              <figure class="image is-4by3"><img src="https://picsum.photos/640/480?2" alt=""></figure>
+            </div>
+            <div class="card-content">
+              <p class="title is-5">Seguridad Industrial</p>
+              <p class="content is-size-6">Prevención de riesgos y protocolos.</p>
+              <a class="button is-link is-light is-fullwidth">Ver más</a>
+            </div>
+          </div>
+        </div>
+        <div class="column is-4">
+          <div class="card">
+            <div class="card-image">
+              <figure class="image is-4by3"><img src="https://picsum.photos/640/480?3" alt=""></figure>
+            </div>
+            <div class="card-content">
+              <p class="title is-5">Primeros Auxilios</p>
+              <p class="content is-size-6">Actuación ante emergencias.</p>
+              <a class="button is-link is-light is-fullwidth">Ver más</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TABLA -->
+      <h2 class="title is-4">Últimos certificados</h2>
+      <div class="table-container">
+        <table class="table is-fullwidth is-striped is-hoverable">
+          <thead>
+            <tr><th>#</th><th>Alumno</th><th>Curso</th><th>Fecha</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Victor Sanchez</td><td>Extintores</td><td>12/04/2025</td></tr>
+            <tr><td>2</td><td>Arnold Flores</td><td>Seguridad</td><td>10/04/2025</td></tr>
+            <tr><td>3</td><td>Maely</td><td>Primeros Auxilios</td><td>08/04/2025</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- FORMULARIO -->
+      <h2 class="title is-4">Contacto</h2>
+      <div class="box">
+        <form>
+          <div class="columns">
+            <div class="column">
+              <div class="field">
+                <label class="label">Nombre</label>
+                <div class="control has-icons-left">
+                  <input class="input" type="text" placeholder="Tu nombre">
+                  <span class="icon is-small is-left"><i class="fas fa-user"></i></span>
+                </div>
+              </div>
+            </div>
+            <div class="column">
+              <div class="field">
+                <label class="label">Correo</label>
+                <div class="control has-icons-left">
+                  <input class="input" type="email" placeholder="tucorreo@dominio.com">
+                  <span class="icon is-small is-left"><i class="fas fa-envelope"></i></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label class="label">Mensaje</label>
+            <div class="control">
+              <textarea class="textarea" rows="3" placeholder="Cuéntanos tu consulta"></textarea>
+            </div>
+          </div>
+          <div class="field is-grouped is-justify-content-flex-end">
+            <p class="control"><button type="reset" class="button is-light">Limpiar</button></p>
+            <p class="control"><button class="button is-link">Enviar</button></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="content has-text-centered">
+      <p><strong>A1</strong> · Bulma demo minimalista.</p>
+    </div>
+  </footer>
+
+  <!-- Mini JS para burger + modal (Bulma no trae JS) -->
+  <script>
+    // Burger
+    const burger = document.querySelector('.navbar-burger');
+    const menu = document.querySelector('#navMain');
+    burger.addEventListener('click', () => {
+      burger.classList.toggle('is-active');
+      menu.classList.toggle('is-active');
+    });
+
+    // Modal simple
+    const openBtn = document.getElementById('openModal');
+    const modalHtml = `
+      <div class="modal is-active" id="demoModal">
+        <div class="modal-background"></div>
+        <div class="modal-content">
+          <div class="box has-text-centered">
+            <p class="title is-5">¡Hola!</p>
+            <p>Este es un modal de Bulma sin dependencias.</p>
+            <br><button class="button is-link" id="closeModal">Cerrar</button>
+          </div>
+        </div>
+        <button class="modal-close is-large" aria-label="close"></button>
+      </div>`;
+    openBtn.addEventListener('click', () => {
+      document.body.insertAdjacentHTML('beforeend', modalHtml);
+      const close = () => document.getElementById('demoModal')?.remove();
+      document.querySelector('#demoModal .modal-background').onclick = close;
+      document.querySelector('#demoModal .modal-close').onclick = close;
+      document.getElementById('closeModal').onclick = close;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>A1 · Bulma (sin CSS custom)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bulma (solo core) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <!-- (Opcional) Iconos Bulma vía Font Awesome -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar is-white" role="navigation" aria-label="main navigation">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="#"><strong>A1</strong></a>
+      <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navMain">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </a>
+    </div>
+
+    <div id="navMain" class="navbar-menu">
+      <div class="navbar-start">
+        <a class="navbar-item is-active" href="#inicio">Inicio</a>
+        <a class="navbar-item" href="#cursos">Cursos</a>
+        <a class="navbar-item" href="#contacto">Contacto</a>
+      </div>
+      <div class="navbar-end">
+        <div class="navbar-item">
+          <div class="buttons">
+            <a class="button is-light">Ingresar</a>
+            <a class="button is-link"><strong>Registrarse</strong></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="inicio" class="hero is-link is-bold">
+    <div class="hero-body">
+      <div class="container">
+        <h1 class="title">Plataforma de Cursos</h1>
+        <h2 class="subtitle">UI moderna 100% Bulma (sin CSS propio)</h2>
+        <div class="buttons">
+          <a href="#cursos" class="button is-light">Explorar</a>
+          <a class="button is-white is-outlined" id="openModal">
+            <span class="icon"><i class="fas fa-play"></i></span>
+            <span>Ver demo</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BREADCRUMB + TABS -->
+  <section class="section">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="breadcrumbs">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li class="is-active"><a href="#" aria-current="page">Panel</a></li>
+        </ul>
+      </nav>
+
+      <div class="tabs is-toggle is-toggle-rounded">
+        <ul>
+          <li class="is-active"><a><span class="icon is-small"><i class="fas fa-star"></i></span><span>Populares</span></a></li>
+          <li><a><span class="icon is-small"><i class="fas fa-layer-group"></i></span><span>Nuevos</span></a></li>
+          <li><a><span class="icon is-small"><i class="fas fa-fire"></i></span><span>Tendencia</span></a></li>
+        </ul>
+      </div>
+
+      <!-- TILES (highlights) -->
+      <div class="tile is-ancestor">
+        <div class="tile is-vertical is-8">
+          <div class="tile">
+            <div class="tile is-parent is-vertical">
+              <article class="tile is-child notification is-link">
+                <p class="title">300h</p>
+                <p class="subtitle">Extintores</p>
+                <div class="content">Normas y uso correcto.</div>
+              </article>
+              <article class="tile is-child notification is-info">
+                <p class="title">240h</p>
+                <p class="subtitle">Seguridad Industrial</p>
+                <div class="content">Prevención de riesgos.</div>
+              </article>
+            </div>
+            <div class="tile is-parent">
+              <article class="tile is-child notification is-primary">
+                <p class="title">Primeros Auxilios</p>
+                <p class="subtitle">Actuación ante emergencias</p>
+                <div class="content">
+                  <button class="button is-light">Ver más</button>
+                </div>
+              </article>
+            </div>
+          </div>
+          <div class="tile">
+            <div class="tile is-parent">
+              <article class="tile is-child box">
+                <p class="title">Resumen</p>
+                <div class="content">
+                  <ul>
+                    <li>Componentes nativos Bulma</li>
+                    <li>Cards, tabla, formularios</li>
+                    <li>Modal y navbar (JS mínimo)</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+            <div class="tile is-parent">
+              <article class="tile is-child box">
+                <p class="title">Acciones rápidas</p>
+                <div class="buttons">
+                  <a class="button is-link is-light">Crear curso</a>
+                  <a class="button is-link">Subir recurso</a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+        <div class="tile is-parent">
+          <article class="tile is-child notification is-light">
+            <p class="title">Noticias</p>
+            <p class="subtitle">Actualizaciones</p>
+            <div class="content">
+              <article class="message is-link">
+                <div class="message-header">
+                  <p>Nueva cohorte</p>
+                </div>
+                <div class="message-body">
+                  Se abrió inscripción para “Seguridad Industrial”.
+                </div>
+              </article>
+              <article class="message">
+                <div class="message-header">
+                  <p>Mantenimiento</p>
+                </div>
+                <div class="message-body">
+                  Sábado 22:00–23:00 hora Lima.
+                </div>
+              </article>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- CARDS -->
+      <h2 id="cursos" class="title is-4">Cursos populares</h2>
+      <div class="columns is-multiline">
+        <div class="column is-4">
+          <div class="card">
+            <div class="card-image">
+              <figure class="image is-4by3"><img src="https://picsum.photos/640/480?1" alt=""></figure>
+            </div>
+            <div class="card-content">
+              <p class="title is-5">Extintores</p>
+              <p class="content">Tipos y uso correcto.</p>
+              <a class="button is-link is-fullwidth">Ver más</a>
+            </div>
+          </div>
+        </div>
+        <div class="column is-4">
+          <div class="card">
+            <div class="card-image">
+              <figure class="image is-4by3"><img src="https://picsum.photos/640/480?2" alt=""></figure>
+            </div>
+            <div class="card-content">
+              <p class="title is-5">Seguridad Industrial</p>
+              <p class="content">Prevención de riesgos.</p>
+              <a class="button is-link is-fullwidth">Ver más</a>
+            </div>
+          </div>
+        </div>
+        <div class="column is-4">
+          <div class="card">
+            <div class="card-image">
+              <figure class="image is-4by3"><img src="https://picsum.photos/640/480?3" alt=""></figure>
+            </div>
+            <div class="card-content">
+              <p class="title is-5">Primeros Auxilios</p>
+              <p class="content">Acción inmediata.</p>
+              <a class="button is-link is-fullwidth">Ver más</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TABLE -->
+      <h2 class="title is-4">Últimos certificados</h2>
+      <div class="table-container">
+        <table class="table is-fullwidth is-striped is-hoverable">
+          <thead>
+            <tr><th>#</th><th>Alumno</th><th>Curso</th><th>Fecha</th><th></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Victor Sanchez</td><td>Extintores</td><td>12/04/2025</td><td><a class="button is-small">Descargar</a></td></tr>
+            <tr><td>2</td><td>Arnold Flores</td><td>Seguridad Industrial</td><td>10/04/2025</td><td><a class="button is-small">Descargar</a></td></tr>
+            <tr><td>3</td><td>Maely</td><td>Primeros Auxilios</td><td>08/04/2025</td><td><a class="button is-small">Descargar</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- FORM -->
+      <h2 id="contacto" class="title is-4">Contacto</h2>
+      <div class="box">
+        <form onsubmit="event.preventDefault(); alert('¡Mensaje enviado!')">
+          <div class="columns">
+            <div class="column">
+              <div class="field">
+                <label class="label">Nombre</label>
+                <div class="control has-icons-left">
+                  <input class="input" type="text" placeholder="Tu nombre" required>
+                  <span class="icon is-small is-left"><i class="fas fa-user"></i></span>
+                </div>
+              </div>
+            </div>
+            <div class="column">
+              <div class="field">
+                <label class="label">Correo</label>
+                <div class="control has-icons-left">
+                  <input class="input" type="email" placeholder="tucorreo@dominio.com" required>
+                  <span class="icon is-small is-left"><i class="fas fa-envelope"></i></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label class="label">Mensaje</label>
+            <div class="control">
+              <textarea class="textarea" rows="3" placeholder="Cuéntanos tu consulta" required></textarea>
+            </div>
+          </div>
+          <div class="field is-grouped is-justify-content-flex-end">
+            <p class="control"><button type="reset" class="button is-light">Limpiar</button></p>
+            <p class="control"><button class="button is-link">Enviar</button></p>
+          </div>
+        </form>
+      </div>
+
+      <!-- PAGINATION -->
+      <nav class="pagination is-right" role="navigation" aria-label="pagination">
+        <a class="pagination-previous">Anterior</a>
+        <a class="pagination-next">Siguiente</a>
+        <ul class="pagination-list">
+          <li><a class="pagination-link is-current" aria-label="Page 1" aria-current="page">1</a></li>
+          <li><a class="pagination-link" aria-label="Goto page 2">2</a></li>
+          <li><a class="pagination-link" aria-label="Goto page 3">3</a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="content has-text-centered">
+      <p><strong>A1</strong> · Demo Bulma pura (sin CSS personalizado).</p>
+    </div>
+  </footer>
+
+  <!-- MODAL (Bulma no trae JS; abrimos/cerramos con JS mínimo) -->
+  <div class="modal" id="demoModal">
+    <div class="modal-background"></div>
+    <div class="modal-card">
+      <header class="modal-card-head">
+        <p class="modal-card-title">Demo Bulma</p>
+        <button class="delete" aria-label="close" id="closeModal"></button>
+      </header>
+      <section class="modal-card-body">
+        Este es un modal 100% Bulma (estructura y clases) con un poco de JS para togglear.
+      </section>
+      <footer class="modal-card-foot is-justify-content-flex-end">
+        <button class="button" id="closeModal2">Cerrar</button>
+        <button class="button is-link">Aceptar</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- JS mínimo para navbar burger + modal -->
+  <script>
+    // Navbar burger
+    (function() {
+      var burger = document.querySelector('.navbar-burger');
+      var menu = document.getElementById(burger?.dataset.target || 'navMain');
+      burger?.addEventListener('click', function () {
+        burger.classList.toggle('is-active');
+        menu.classList.toggle('is-active');
+      });
+    })();
+
+    // Modal
+    (function () {
+      var modal = document.getElementById('demoModal');
+      var open = document.getElementById('openModal');
+      var close1 = document.getElementById('closeModal');
+      var close2 = document.getElementById('closeModal2');
+      var bg = modal.querySelector('.modal-background');
+
+      function openModal(){ modal.classList.add('is-active'); }
+      function closeModal(){ modal.classList.remove('is-active'); }
+
+      open?.addEventListener('click', openModal);
+      close1?.addEventListener('click', closeModal);
+      close2?.addEventListener('click', closeModal);
+      bg?.addEventListener('click', closeModal);
+    })();
+  </script>
+</body>
+</html>

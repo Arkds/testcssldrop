@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Demo · Material Web (M3)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Material Web (todos los componentes) -->
+  <script type="module" src="https://esm.run/@material/web/all.js"></script>
+  <!-- (Opcional) Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" rel="stylesheet" />
+  <style>
+    :root { color-scheme: light; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, sans-serif; margin:0; }
+    header { padding: 12px 0; border-bottom:1px solid #eee; position:sticky; top:0; background:#fff; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+    .hero { padding: 40px 0 24px; background: linear-gradient(180deg,#eef2ff,transparent); }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 16px; }
+    .card { border:1px solid #eaeaea; border-radius:16px; padding:16px; background:#fff; }
+    img.card-img { width:100%; height:160px; object-fit:cover; border-radius:12px; }
+    table { width:100%; border-collapse: collapse; }
+    thead { background:#fafafa; }
+    td,th { padding:10px; border-bottom:1px solid #eee; text-align:left; }
+    .row { display:grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+    md-icon { font-family: 'Material Symbols Rounded'; font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+      <strong>A1</strong>
+      <nav style="display:flex; gap:12px; align-items:center;">
+        <a href="#">Inicio</a><a href="#">Cursos</a><a href="#">Contacto</a>
+        <md-filled-button id="openDialog"><md-icon>play_arrow</md-icon>&nbsp;Ver demo</md-filled-button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <h1>Plataforma con Material Web</h1>
+      <p style="color:#667085">Componentes Material 3 como Web Components (sin React/Vue).</p>
+      <div style="display:flex; gap:8px;">
+        <md-filled-button>Explorar</md-filled-button>
+        <md-outlined-button>Contacto</md-outlined-button>
+      </div>
+    </section>
+
+    <!-- CARDS -->
+    <section>
+      <h2>Populares</h2>
+      <div class="grid">
+        <div class="card">
+          <img class="card-img" src="https://picsum.photos/640/360?21" alt="">
+          <h3>Extintores</h3>
+          <md-outlined-button>Ver más</md-outlined-button>
+        </div>
+        <div class="card">
+          <img class="card-img" src="https://picsum.photos/640/360?22" alt="">
+          <h3>Seguridad Industrial</h3>
+          <md-outlined-button>Ver más</md-outlined-button>
+        </div>
+        <div class="card">
+          <img class="card-img" src="https://picsum.photos/640/360?23" alt="">
+          <h3>Primeros Auxilios</h3>
+          <md-outlined-button>Ver más</md-outlined-button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABLA -->
+    <section>
+      <h2>Últimos certificados</h2>
+      <table>
+        <thead><tr><th>#</th><th>Alumno</th><th>Curso</th><th>Fecha</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Victor Sanchez</td><td>Extintores</td><td>12/04/2025</td></tr>
+          <tr><td>2</td><td>Arnold Flores</td><td>Seguridad</td><td>10/04/2025</td></tr>
+          <tr><td>3</td><td>Maely</td><td>Primeros Auxilios</td><td>08/04/2025</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- FORM -->
+    <section>
+      <h2>Contacto</h2>
+      <form class="row">
+        <md-outlined-text-field label="Nombre"></md-outlined-text-field>
+        <md-outlined-text-field type="email" label="Correo"></md-outlined-text-field>
+        <md-outlined-text-field label="Mensaje" textarea rows="3"></md-outlined-text-field>
+        <md-filled-button type="submit">Enviar</md-filled-button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Dialog -->
+  <md-dialog id="demoDialog">
+    <div slot="headline">Hola 👋</div>
+    <form slot="content" method="dialog">Este es un diálogo de Material Web.</form>
+    <div slot="actions">
+      <md-text-button form="dialog" id="closeDialog">Cerrar</md-text-button>
+    </div>
+  </md-dialog>
+
+  <script type="module">
+    const open = document.getElementById('openDialog');
+    const dlg  = document.getElementById('demoDialog');
+    open?.addEventListener('click', () => dlg.show());
+    document.getElementById('closeDialog')?.addEventListener('click', () => dlg.close());
+  </script>
+</body>
+</html>

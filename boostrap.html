@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <title>Demo Bootstrap 5</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap 5.3 (CSS) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons (opcional) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    .hero {
+      background: radial-gradient(1000px 400px at 10% 0%, rgba(99,102,241,.12), transparent),
+                  radial-gradient(800px 300px at 90% 10%, rgba(59,130,246,.12), transparent);
+    }
+    .card img { object-fit: cover; height: 180px; }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="#">A1</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div id="navMain" class="collapse navbar-collapse">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link active" href="#">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Cursos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Contacto</a></li>
+        </ul>
+        <div class="d-flex gap-2">
+          <a class="btn btn-outline-secondary">Ingresar</a>
+          <a class="btn btn-primary">Registrarse</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero py-5">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <h1 class="display-5 fw-bold mb-3">Plataforma de Cursos</h1>
+          <p class="lead text-secondary">
+            Interfaz limpia y consistente con Bootstrap 5. Componentes, utilidades y un grid sólido.
+          </p>
+          <div class="d-flex gap-2">
+            <a class="btn btn-primary btn-lg">Explorar</a>
+            <button class="btn btn-outline-secondary btn-lg" data-bs-toggle="modal" data-bs-target="#demoModal">
+              <i class="bi bi-play-circle"></i> Ver demo
+            </button>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="ratio ratio-16x9 rounded border bg-body">
+            <iframe src="about:blank" title="Preview" class="rounded"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CARDS -->
+  <section class="py-5">
+    <div class="container">
+      <h2 class="h3 fw-semibold mb-4">Populares</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm">
+            <img src="https://picsum.photos/640/360?1" class="card-img-top" alt="">
+            <div class="card-body">
+              <h5 class="card-title">Extintores</h5>
+              <p class="card-text text-secondary">Normas y uso correcto de extintores.</p>
+              <a class="btn btn-outline-primary w-100">Ver más</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm">
+            <img src="https://picsum.photos/640/360?2" class="card-img-top" alt="">
+            <div class="card-body">
+              <h5 class="card-title">Seguridad Industrial</h5>
+              <p class="card-text text-secondary">Prevención de riesgos y protocolos.</p>
+              <a class="btn btn-outline-primary w-100">Ver más</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm">
+            <img src="https://picsum.photos/640/360?3" class="card-img-top" alt="">
+            <div class="card-body">
+              <h5 class="card-title">Primeros Auxilios</h5>
+              <p class="card-text text-secondary">Actuación ante emergencias.</p>
+              <a class="btn btn-outline-primary w-100">Ver más</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TABLA -->
+      <div class="mt-5">
+        <h2 class="h3 fw-semibold mb-3">Últimos certificados</h2>
+        <div class="table-responsive rounded border">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr><th>#</th><th>Alumno</th><th>Curso</th><th>Fecha</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Victor Sanchez</td><td>Extintores</td><td>12/04/2025</td></tr>
+              <tr><td>2</td><td>Arnold Flores</td><td>Seguridad</td><td>10/04/2025</td></tr>
+              <tr><td>3</td><td>Maely</td><td>Primeros Auxilios</td><td>08/04/2025</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- FORMULARIO -->
+      <div class="mt-5">
+        <h2 class="h3 fw-semibold mb-3">Contacto</h2>
+        <form class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Nombre</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-person"></i></span>
+              <input type="text" class="form-control" placeholder="Tu nombre">
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Correo</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+              <input type="email" class="form-control" placeholder="tucorreo@dominio.com">
+            </div>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Mensaje</label>
+            <textarea class="form-control" rows="3" placeholder="Cuéntanos tu consulta"></textarea>
+          </div>
+          <div class="col-12 d-flex justify-content-end gap-2">
+            <button type="reset" class="btn btn-outline-secondary">Limpiar</button>
+            <button type="submit" class="btn btn-primary">Enviar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-top py-4">
+    <div class="container text-center small text-secondary">
+      A1 · Bootstrap 5 demo minimalista.
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal fade" id="demoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content shadow">
+        <div class="modal-header">
+          <h5 class="modal-title">Demo</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          Este es un modal de ejemplo con Bootstrap 5 (sin dependencias extras).
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+          <button class="btn btn-primary">Aceptar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 (JS bundle) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- (Opcional) Toggle claro/oscuro rápido -->
+  <script>
+    // Ejemplo: alternar tema con Ctrl+D
+    document.addEventListener('keydown', e => {
+      if (e.ctrlKey && e.key.toLowerCase() === 'd') {
+        const root = document.documentElement;
+        root.setAttribute('data-bs-theme', root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark');
+      }
+    });
+  </script>
+</body>
+</html>

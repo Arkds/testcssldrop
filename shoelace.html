@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Demo · Shoelace</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Shoelace (JS + tema) -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.16.0/cdn/shoelace.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.16.0/cdn/themes/light.css">
+  <style>
+    sl-card::part(base){ height:100%; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 1rem; }
+    header { padding:.75rem 0; border-bottom:1px solid var(--sl-color-neutral-200); margin-bottom:1rem; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 1rem; }
+    .hero { padding:2.5rem 0 1.25rem; background: linear-gradient(180deg,#eef2ff,transparent); }
+    table { width:100%; border-collapse:collapse; }
+    thead { background:#f6f7fb; }
+    td, th { padding:.6rem; border-bottom:1px solid #eee; text-align:left; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container" style="display:flex; align-items:center; gap:1rem; justify-content:space-between;">
+      <strong>A1</strong>
+      <nav style="display:flex; gap:.75rem;">
+        <a href="#">Inicio</a><a href="#">Cursos</a><a href="#">Contacto</a>
+        <sl-button variant="primary" size="small">Registrarse</sl-button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <h1>Plataforma con Shoelace</h1>
+      <p style="color:#667085">Componentes modernos nativos (Web Components) sin framework.</p>
+      <sl-button variant="primary" size="large" pill onclick="demoDialog.show()">Explorar</sl-button>
+      <sl-button size="large" outline>Contacto</sl-button>
+    </section>
+
+    <!-- CARDS -->
+    <section>
+      <h2>Populares</h2>
+      <div class="grid">
+        <sl-card class="card-basic" style="--padding:16px">
+          <img slot="image" src="https://picsum.photos/640/360?1" alt="" />
+          <strong>Extintores</strong>
+          <div slot="footer"><sl-button outline>Ver más</sl-button></div>
+        </sl-card>
+        <sl-card style="--padding:16px">
+          <img slot="image" src="https://picsum.photos/640/360?2" alt="" />
+          <strong>Seguridad Industrial</strong>
+          <div slot="footer"><sl-button outline>Ver más</sl-button></div>
+        </sl-card>
+        <sl-card style="--padding:16px">
+          <img slot="image" src="https://picsum.photos/640/360?3" alt="" />
+          <strong>Primeros Auxilios</strong>
+          <div slot="footer"><sl-button outline>Ver más</sl-button></div>
+        </sl-card>
+      </div>
+    </section>
+
+    <!-- TABLA -->
+    <section>
+      <h2>Últimos certificados</h2>
+      <table>
+        <thead><tr><th>#</th><th>Alumno</th><th>Curso</th><th>Fecha</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Victor Sanchez</td><td>Extintores</td><td>12/04/2025</td></tr>
+          <tr><td>2</td><td>Arnold Flores</td><td>Seguridad</td><td>10/04/2025</td></tr>
+          <tr><td>3</td><td>Maely</td><td>Primeros Auxilios</td><td>08/04/2025</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- FORM -->
+    <section>
+      <h2>Contacto</h2>
+      <form class="grid">
+        <sl-input label="Nombre" placeholder="Tu nombre"></sl-input>
+        <sl-input type="email" label="Correo" placeholder="tucorreo@dominio.com"></sl-input>
+        <sl-textarea label="Mensaje" placeholder="Cuéntanos tu consulta" rows="3"></sl-textarea>
+        <div>
+          <sl-switch checked>Quiero novedades por correo</sl-switch>
+        </div>
+        <sl-button variant="primary">Enviar</sl-button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Dialog -->
+  <sl-dialog label="Hola 👋" id="demoDialog">
+    Este es un diálogo nativo de Shoelace.
+    <sl-button slot="footer" variant="primary" onclick="demoDialog.hide()">Cerrar</sl-button>
+  </sl-dialog>
+</body>
+</html>

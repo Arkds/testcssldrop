@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Demo · Water.css</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Water.css -->
+  <link rel="stylesheet" href="https://unpkg.com/water.css@2/out/water.css" />
+  <style>
+    .grid { display:grid; gap:1rem; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); }
+    header { margin-bottom: 1rem; }
+    nav ul { display:flex; gap:.75rem; list-style:none; padding:0; margin:0; }
+    nav ul.right { margin-left:auto; }
+    .hero { padding:2.5rem 0 1rem; }
+    .card { border:1px solid var(--border); border-radius:.5rem; padding:1rem; }
+    .muted { color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <nav style="display:flex; align-items:center;">
+      <strong>A1</strong>
+      <ul class="right">
+        <li><a href="#">Inicio</a></li>
+        <li><a href="#">Cursos</a></li>
+        <li><a href="#">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <h1>Plataforma minimal</h1>
+      <p class="muted">UI limpia y legible con Water.css (classless).</p>
+      <p>
+        <a href="#">Explorar</a>
+        <a href="#" role="button">Contacto</a>
+      </p>
+    </section>
+
+    <!-- CARDS -->
+    <section>
+      <h2>Populares</h2>
+      <div class="grid">
+        <article class="card">
+          <img src="https://picsum.photos/800/480?1" alt="">
+          <h3>Extintores</h3>
+          <p>Uso correcto y normas.</p>
+          <p><a href="#">Ver más</a></p>
+        </article>
+        <article class="card">
+          <img src="https://picsum.photos/800/480?2" alt="">
+          <h3>Seguridad</h3>
+          <p>Prevención y protocolos.</p>
+          <p><a href="#">Ver más</a></p>
+        </article>
+        <article class="card">
+          <img src="https://picsum.photos/800/480?3" alt="">
+          <h3>Primeros Auxilios</h3>
+          <p>Actuación inicial.</p>
+          <p><a href="#">Ver más</a></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TABLA -->
+    <section>
+      <h2>Últimos certificados</h2>
+      <table>
+        <thead><tr><th>#</th><th>Alumno</th><th>Curso</th><th>Fecha</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Victor Sanchez</td><td>Extintores</td><td>12/04/2025</td></tr>
+          <tr><td>2</td><td>Arnold Flores</td><td>Seguridad</td><td>10/04/2025</td></tr>
+          <tr><td>3</td><td>Maely</td><td>Primeros Auxilios</td><td>08/04/2025</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- FORM -->
+    <section>
+      <h2>Contacto</h2>
+      <form>
+        <div class="grid">
+          <label>Nombre
+            <input name="name" placeholder="Tu nombre" />
+          </label>
+          <label>Correo
+            <input type="email" name="email" placeholder="tucorreo@dominio.com" />
+          </label>
+        </div>
+        <label>Mensaje
+          <textarea rows="3" placeholder="Cuéntanos tu consulta"></textarea>
+        </label>
+        <button>Enviar</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <small>A1 · Water.css demo.</small>
+  </footer>
+</body>
+</html>

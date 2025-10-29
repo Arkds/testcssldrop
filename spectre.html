@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Demo · Spectre.css</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Spectre.css -->
+  <link rel="stylesheet" href="https://unpkg.com/spectre.css/dist/spectre.min.css">
+  <style>
+    .hero { padding: 3rem 0; background: linear-gradient(180deg,#f8f9fc,transparent); }
+    .card img { width:100%; height:160px; object-fit:cover; }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <header class="navbar">
+    <section class="navbar-section">
+      <a class="navbar-brand mr-2" href="#"><strong>A1</strong></a>
+      <a class="btn btn-link" href="#">Inicio</a>
+      <a class="btn btn-link" href="#">Cursos</a>
+      <a class="btn btn-link" href="#">Contacto</a>
+    </section>
+    <section class="navbar-section">
+      <a class="btn btn-primary">Registrarse</a>
+    </section>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container grid-lg">
+      <div class="columns">
+        <div class="column col-7 col-sm-12">
+          <h1 class="h1">Plataforma con Spectre.css</h1>
+          <p class="text-gray">Framework ligero, moderno y sin dependencias.</p>
+          <div class="btn-group">
+            <a class="btn btn-primary">Explorar</a>
+            <a class="btn">Contacto</a>
+          </div>
+        </div>
+        <div class="column col-5 hide-sm">
+          <div class="panel">
+            <div class="panel-header"><div class="panel-title">Resumen</div></div>
+            <div class="panel-body">
+              <ul>
+                <li>Grid responsivo</li>
+                <li>Componentes básicos</li>
+                <li>Estética limpia</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container grid-lg">
+    <!-- CARDS -->
+    <h2 class="h4">Populares</h2>
+    <div class="columns">
+      <div class="column col-4 col-sm-12">
+        <div class="card">
+          <div class="card-image"><img src="https://picsum.photos/640/360?1" alt=""></div>
+          <div class="card-header"><div class="card-title h5">Extintores</div></div>
+          <div class="card-body">Normas y uso correcto.</div>
+          <div class="card-footer"><a class="btn btn-primary btn-block">Ver más</a></div>
+        </div>
+      </div>
+      <div class="column col-4 col-sm-12">
+        <div class="card">
+          <div class="card-image"><img src="https://picsum.photos/640/360?2" alt=""></div>
+          <div class="card-header"><div class="card-title h5">Seguridad</div></div>
+          <div class="card-body">Prevención y protocolos.</div>
+          <div class="card-footer"><a class="btn btn-primary btn-block">Ver más</a></div>
+        </div>
+      </div>
+      <div class="column col-4 col-sm-12">
+        <div class="card">
+          <div class="card-image"><img src="https://picsum.photos/640/360?3" alt=""></div>
+          <div class="card-header"><div class="card-title h5">Primeros Auxilios</div></div>
+          <div class="card-body">Actuación inicial.</div>
+          <div class="card-footer"><a class="btn btn-primary btn-block">Ver más</a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABLA -->
+    <h2 class="h4">Últimos certificados</h2>
+    <div class="table-responsive">
+      <table class="table table-striped table-hover">
+        <thead><tr><th>#</th><th>Alumno</th><th>Curso</th><th>Fecha</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Victor Sanchez</td><td>Extintores</td><td>12/04/2025</td></tr>
+          <tr><td>2</td><td>Arnold Flores</td><td>Seguridad</td><td>10/04/2025</td></tr>
+          <tr><td>3</td><td>Maely</td><td>Primeros Auxilios</td><td>08/04/2025</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- FORM -->
+    <h2 class="h4">Contacto</h2>
+    <form>
+      <div class="columns">
+        <div class="column col-6 col-sm-12">
+          <div class="form-group">
+            <label class="form-label">Nombre</label>
+            <input class="form-input" placeholder="Tu nombre">
+          </div>
+        </div>
+        <div class="column col-6 col-sm-12">
+          <div class="form-group">
+            <label class="form-label">Correo</label>
+            <input class="form-input" type="email" placeholder="tucorreo@dominio.com">
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Mensaje</label>
+        <textarea class="form-input" rows="3" placeholder="Cuéntanos tu consulta"></textarea>
+      </div>
+      <button class="btn btn-primary">Enviar</button>
+    </form>
+
+    <footer class="my-2">
+      <small class="text-gray">A1 · Spectre.css demo.</small>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Demo · MVP.css</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- MVP.css -->
+  <link rel="stylesheet" href="https://unpkg.com/mvp.css" />
+  <style>
+    .grid { display:grid; gap:1rem; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); }
+    header nav { display:flex; align-items:center; gap:.75rem; }
+    header nav .spacer { margin-left:auto; }
+    .card { border: 1px solid rgba(0,0,0,.08); border-radius:.75rem; padding:1rem; background:#fff; }
+    .muted { opacity:.7; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <h1 style="margin:0">A1</h1>
+      <div class="spacer"></div>
+      <a href="#">Inicio</a>
+      <a href="#">Cursos</a>
+      <a href="#">Contacto</a>
+    </nav>
+    <h2 class="muted">UI minimalista con MVP.css</h2>
+    <p>
+      <a href="#">Explorar</a>
+      <a href="#" rel="next">Contacto</a>
+    </p>
+  </header>
+
+  <main>
+    <!-- CARDS -->
+    <section>
+      <header><h2>Populares</h2></header>
+      <div class="grid">
+        <article class="card">
+          <img src="https://picsum.photos/800/480?4" alt="">
+          <h3>Extintores</h3>
+          <p>Uso y normas.</p>
+          <p><a href="#">Ver más</a></p>
+        </article>
+        <article class="card">
+          <img src="https://picsum.photos/800/480?5" alt="">
+          <h3>Seguridad</h3>
+          <p>Prevención.</p>
+          <p><a href="#">Ver más</a></p>
+        </article>
+        <article class="card">
+          <img src="https://picsum.photos/800/480?6" alt="">
+          <h3>Primeros Auxilios</h3>
+          <p>Actuación inicial.</p>
+          <p><a href="#">Ver más</a></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TABLA -->
+    <section>
+      <header><h2>Últimos certificados</h2></header>
+      <table>
+        <thead><tr><th>#</th><th>Alumno</th><th>Curso</th><th>Fecha</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Victor Sanchez</td><td>Extintores</td><td>12/04/2025</td></tr>
+          <tr><td>2</td><td>Arnold Flores</td><td>Seguridad</td><td>10/04/2025</td></tr>
+          <tr><td>3</td><td>Maely</td><td>Primeros Auxilios</td><td>08/04/2025</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- FORM -->
+    <section>
+      <header><h2>Contacto</h2></header>
+      <form>
+        <label>Nombre
+          <input name="name" placeholder="Tu nombre" />
+        </label>
+        <label>Correo
+          <input type="email" name="email" placeholder="tucorreo@dominio.com" />
+        </label>
+        <label>Mensaje
+          <textarea rows="3" placeholder="Cuéntanos tu consulta"></textarea>
+        </label>
+        <footer>
+          <button type="reset">Limpiar</button>
+          <button>Enviar</button>
+        </footer>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <hr />
+    <p><small>A1 · MVP.css demo.</small></p>
+  </footer>
+</body>
+</html>

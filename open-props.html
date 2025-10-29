@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Demo · Open Props</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Open Props + normalize -->
+  <link rel="stylesheet" href="https://unpkg.com/open-props/normalize.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/open-props">
+  <style>
+    :root{
+      --brand: var(--indigo-7);
+      --surface: var(--gray-1);
+      --text: var(--gray-9);
+    }
+    body{ font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, sans-serif; color: var(--text); background: var(--surface); }
+    .container{ max-width: 1100px; margin-inline: auto; padding-inline: var(--size-3); }
+    header{ padding-block: var(--size-3); border-bottom:1px solid var(--gray-3); margin-bottom: var(--size-3); }
+    .hero{ padding-block: var(--size-8) var(--size-5); background:
+      radial-gradient(60% 40% at 10% 0%, color-mix(in oklab, var(--brand), transparent 85%), transparent),
+      radial-gradient(45% 30% at 95% 0%, color-mix(in oklab, var(--blue-6), transparent 88%), transparent);
+      border-radius: var(--radius-3);
+    }
+    .btn{
+      display:inline-flex; align-items:center; gap:.5rem; padding: .6rem 1rem;
+      border-radius: var(--radius-2); border: 1px solid var(--brand); color: white; background: var(--brand);
+      box-shadow: var(--shadow-2); text-decoration:none;
+    }
+    .btn.ghost{ background: transparent; color: var(--brand); }
+    .grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: var(--size-3); }
+    .card{
+      background:white; border-radius: var(--radius-3); padding: var(--size-3);
+      box-shadow: var(--shadow-2); border:1px solid var(--gray-3);
+    }
+    .card img{ width:100%; height:160px; object-fit:cover; border-radius: var(--radius-2); }
+    table{ width:100%; border-collapse: collapse; background:white; border-radius: var(--radius-2); overflow:hidden; box-shadow: var(--shadow-1); }
+    thead{ background: var(--gray-2); }
+    th, td{ padding: .7rem 1rem; border-bottom:1px solid var(--gray-3); text-align:left; }
+    form label{ display:block; margin-block: .25rem; font-weight:600; }
+    input, textarea{
+      width:100%; padding:.6rem .7rem; border-radius: var(--radius-2);
+      border:1px solid var(--gray-4); background: var(--gray-0);
+    }
+    .row{ display:grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: var(--size-3); }
+  </style>
+</head>
+<body>
+  <header class="container" style="display:flex; align-items:center; justify-content:space-between;">
+    <strong>A1</strong>
+    <nav style="display:flex; gap:.75rem;">
+      <a href="#">Inicio</a><a href="#">Cursos</a><a href="#">Contacto</a>
+      <a class="btn ghost" href="#">Ingresar</a>
+      <a class="btn" href="#">Registrarse</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <h1 style="margin:0 0 var(--size-2) 0;">Plataforma con Open Props</h1>
+      <p style="margin:0 0 var(--size-3) 0; color: var(--gray-7);">Tokens modernos (colores, sombras, radios) sin framework pesado.</p>
+      <a class="btn" href="#">Explorar</a>
+      <a class="btn ghost" href="#">Contacto</a>
+    </section>
+
+    <!-- CARDS -->
+    <section style="margin-block: var(--size-5);">
+      <h2>Populares</h2>
+      <div class="grid">
+        <article class="card">
+          <img src="https://picsum.photos/640/360?31" alt="">
+          <h3>Extintores</h3>
+          <p>Normas y uso correcto.</p>
+          <a class="btn ghost" href="#">Ver más</a>
+        </article>
+        <article class="card">
+          <img src="https://picsum.photos/640/360?32" alt="">
+          <h3>Seguridad Industrial</h3>
+          <p>Prevención y protocolos.</p>
+          <a class="btn ghost" href="#">Ver más</a>
+        </article>
+        <article class="card">
+          <img src="https://picsum.photos/640/360?33" alt="">
+          <h3>Primeros Auxilios</h3>
+          <p>Actuación inicial.</p>
+          <a class="btn ghost" href="#">Ver más</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- TABLA -->
+    <section>
+      <h2>Últimos certificados</h2>
+      <table>
+        <thead><tr><th>#</th><th>Alumno</th><th>Curso</th><th>Fecha</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Victor Sanchez</td><td>Extintores</td><td>12/04/2025</td></tr>
+          <tr><td>2</td><td>Arnold Flores</td><td>Seguridad</td><td>10/04/2025</td></tr>
+          <tr><td>3</td><td>Maely</td><td>Primeros Auxilios</td><td>08/04/2025</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- FORM -->
+    <section style="margin-block: var(--size-5);">
+      <h2>Contacto</h2>
+      <form class="row">
+        <div>
+          <label>Nombre</label>
+          <input placeholder="Tu nombre">
+        </div>
+        <div>
+          <label>Correo</label>
+          <input type="email" placeholder="tucorreo@dominio.com">
+        </div>
+        <div style="grid-column:1/-1">
+          <label>Mensaje</label>
+          <textarea rows="3" placeholder="Cuéntanos tu consulta"></textarea>
+        </div>
+        <div><button class="btn" type="submit">Enviar</button></div>
+      </form>
+    </section>
+
+    <footer style="margin-block: var(--size-3); color: var(--gray-6);">
+      <small>A1 · Open Props demo.</small>
+    </footer>
+  </main>
+</body>
+</html>

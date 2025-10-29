@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <title>Demo Pico.css</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Pico.css -->
+  <link rel="stylesheet" href="https://unpkg.com/@picocss/pico@latest/css/pico.min.css">
+  <style>
+    header { padding: 1.25rem 0; }
+    .grid-3 { display:grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 1rem; }
+    .hero { padding: 4rem 0 2rem; background: linear-gradient(180deg,#eef2ff,transparent); }
+    footer { margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <nav>
+      <ul>
+        <li><strong>A1</strong></li>
+      </ul>
+      <ul>
+        <li><a href="#" role="button">Inicio</a></li>
+        <li><a href="#">Cursos</a></li>
+        <li><a href="#" class="secondary">Ingresar</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <hgroup>
+        <h1>Plataforma minimal</h1>
+        <p>UI limpia usando Pico.css</p>
+      </hgroup>
+      <a role="button">Explorar</a>
+      <a role="button" class="secondary">Contacto</a>
+    </section>
+
+    <!-- TARJETAS -->
+    <section>
+      <h2>Populares</h2>
+      <div class="grid-3">
+        <article>
+          <img src="https://picsum.photos/800/480?4" alt="">
+          <h3>Extintores</h3>
+          <p>Uso y normas de extinción.</p>
+          <footer><a role="button" class="secondary">Ver más</a></footer>
+        </article>
+        <article>
+          <img src="https://picsum.photos/800/480?5" alt="">
+          <h3>Seguridad</h3>
+          <p>Protocolos y prevención.</p>
+          <footer><a role="button" class="secondary">Ver más</a></footer>
+        </article>
+        <article>
+          <img src="https://picsum.photos/800/480?6" alt="">
+          <h3>Primeros Auxilios</h3>
+          <p>Atención inicial a emergencias.</p>
+          <footer><a role="button" class="secondary">Ver más</a></footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- TABLA -->
+    <section>
+      <h2>Últimos certificados</h2>
+      <table>
+        <thead><tr><th>#</th><th>Alumno</th><th>Curso</th><th>Fecha</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Victor Sanchez</td><td>Extintores</td><td>12/04/2025</td></tr>
+          <tr><td>2</td><td>Arnold Flores</td><td>Seguridad</td><td>10/04/2025</td></tr>
+          <tr><td>3</td><td>Maely</td><td>Primeros Auxilios</td><td>08/04/2025</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- FORMULARIO -->
+    <section>
+      <h2>Contacto</h2>
+      <form>
+        <div class="grid">
+          <label>Nombre
+            <input name="name" placeholder="Tu nombre">
+          </label>
+          <label>Correo
+            <input type="email" name="email" placeholder="tucorreo@dominio.com">
+          </label>
+        </div>
+        <label>Mensaje
+          <textarea rows="3" placeholder="Cuéntanos tu consulta"></textarea>
+        </label>
+        <div class="grid" style="justify-content:end">
+          <button type="reset" class="secondary">Limpiar</button>
+          <button type="submit">Enviar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="container">
+    <small>A1 · Pico.css demo minimalista.</small>
+  </footer>
+</body>
+</html>

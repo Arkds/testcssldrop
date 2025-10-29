@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Demo · Chota</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Chota -->
+  <link rel="stylesheet" href="https://unpkg.com/chota@latest/dist/chota.min.css">
+  <style>
+    .hero { padding: 2.5rem 0 1.5rem; background: linear-gradient(180deg,#f6f7ff,transparent); }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap:1rem; }
+    .card { border:1px solid var(--muted-border-color); border-radius:.5rem; padding:1rem; }
+    .card img { width:100%; height:160px; object-fit:cover; border-radius:.25rem; }
+    header.nav { margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- NAV simple -->
+    <header class="nav">
+      <div class="nav-left">
+        <a class="brand" href="#"><strong>A1</strong></a>
+      </div>
+      <div class="nav-right">
+        <a href="#">Inicio</a>
+        <a href="#">Cursos</a>
+        <a href="#">Contacto</a>
+        <a class="button primary">Registrarse</a>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <h1>Plataforma con Chota</h1>
+      <p class="muted">Framework CSS muy pequeño, con utilidades y estilos básicos.</p>
+      <a class="button primary">Explorar</a>
+      <a class="button">Ingresar</a>
+    </section>
+
+    <!-- CARDS -->
+    <section>
+      <h3>Populares</h3>
+      <div class="grid">
+        <article class="card">
+          <img src="https://picsum.photos/640/360?10" alt="">
+          <h4>Extintores</h4>
+          <p>Normas y uso correcto.</p>
+          <a class="button outline">Ver más</a>
+        </article>
+        <article class="card">
+          <img src="https://picsum.photos/640/360?11" alt="">
+          <h4>Seguridad</h4>
+          <p>Prevención y protocolos.</p>
+          <a class="button outline">Ver más</a>
+        </article>
+        <article class="card">
+          <img src="https://picsum.photos/640/360?12" alt="">
+          <h4>Primeros Auxilios</h4>
+          <p>Actuación inicial.</p>
+          <a class="button outline">Ver más</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- TABLA -->
+    <section>
+      <h3>Últimos certificados</h3>
+      <table class="striped">
+        <thead><tr><th>#</th><th>Alumno</th><th>Curso</th><th>Fecha</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Victor Sanchez</td><td>Extintores</td><td>12/04/2025</td></tr>
+          <tr><td>2</td><td>Arnold Flores</td><td>Seguridad</td><td>10/04/2025</td></tr>
+          <tr><td>3</td><td>Maely</td><td>Primeros Auxilios</td><td>08/04/2025</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- FORM -->
+    <section>
+      <h3>Contacto</h3>
+      <form>
+        <div class="row">
+          <div class="col">
+            <label>Nombre
+              <input placeholder="Tu nombre">
+            </label>
+          </div>
+          <div class="col">
+            <label>Correo
+              <input type="email" placeholder="tucorreo@dominio.com">
+            </label>
+          </div>
+        </div>
+        <label>Mensaje
+          <textarea rows="3" placeholder="Cuéntanos tu consulta"></textarea>
+        </label>
+        <button class="button primary">Enviar</button>
+      </form>
+    </section>
+
+    <footer style="margin:1rem 0;">
+      <small class="muted">A1 · Chota demo.</small>
+    </footer>
+  </div>
+</body>
+</html>

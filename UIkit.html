@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>A1 · UIkit Definitivo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- UIkit CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.19.4/dist/css/uikit.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/uikit@3.19.4/dist/js/uikit.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/uikit@3.19.4/dist/js/uikit-icons.min.js"></script>
+  <style>
+    :root {
+      --brand: #7c3aed; /* violeta elegante */
+      --brand-2: #2563eb; /* azul suave */
+    }
+    .hero {
+      background:
+        radial-gradient(1200px 500px at 10% -10%, rgba(124,58,237,.18), transparent),
+        radial-gradient(900px 400px at 95% 0%, rgba(37,99,235,.12), transparent);
+    }
+    .hero .uk-heading-medium { letter-spacing: .2px; }
+    .glass {
+      backdrop-filter: blur(6px);
+      background: rgba(255,255,255,.6);
+    }
+    .uk-card-media-top img { height: 180px; object-fit: cover; }
+    .brand-underline {
+      background: linear-gradient(90deg, var(--brand), var(--brand-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .badge {
+      background: linear-gradient(90deg, var(--brand), var(--brand-2));
+      color:#fff; border-radius:999px; padding:.15rem .6rem; font-size:.75rem;
+    }
+    .uk-navbar-container { transition: background .3s ease; }
+    .uk-navbar-sticky { background: rgba(255,255,255,.9); backdrop-filter: blur(8px); }
+    .footer {
+      border-top: 1px solid #eee;
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,.02));
+    }
+    @media (prefers-color-scheme: dark) {
+      body { background: #0f1115; color: #e6e7eb; }
+      .uk-navbar-sticky { background: rgba(15,17,21,.7); }
+      .glass { background: rgba(20,22,27,.4); }
+      .footer { border-color: rgba(255,255,255,.06); }
+      thead { background: rgba(255,255,255,.04); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR (sticky + offcanvas) -->
+  <div uk-sticky="animation: uk-animation-slide-top; sel-target: .uk-navbar-container; cls-active: uk-navbar-sticky; top: 100">
+    <nav class="uk-navbar-container" uk-navbar>
+      <div class="uk-navbar-left">
+        <a class="uk-navbar-item uk-logo" href="#"><span class="uk-margin-small-right" uk-icon="bolt"></span><strong>A1</strong></a>
+        <ul class="uk-navbar-nav uk-visible@s">
+          <li class="uk-active"><a href="#inicio">Inicio</a></li>
+          <li><a href="#cursos">Cursos</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="uk-navbar-right">
+        <div class="uk-visible@s uk-margin-right">
+          <span class="badge">Nuevo</span>
+        </div>
+        <div class="uk-button-group uk-visible@s">
+          <a class="uk-button uk-button-default" href="#" uk-icon="user"></a>
+          <a class="uk-button uk-button-primary" href="#" style="background:linear-gradient(90deg,var(--brand),var(--brand-2)); border:none;">Registrarse</a>
+        </div>
+        <a class="uk-navbar-toggle uk-hidden@s" href="#menu" uk-toggle><span uk-navbar-toggle-icon></span></a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Offcanvas móvil -->
+  <div id="menu" uk-offcanvas="overlay: true">
+    <div class="uk-offcanvas-bar">
+      <button class="uk-offcanvas-close" type="button" uk-close></button>
+      <h3>A1</h3>
+      <ul class="uk-nav uk-nav-default">
+        <li class="uk-active"><a href="#inicio">Inicio</a></li>
+        <li><a href="#cursos">Cursos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <div class="uk-margin">
+        <a class="uk-button uk-button-primary uk-width-1-1" href="#" style="background:linear-gradient(90deg,var(--brand),var(--brand-2)); border:none;">Registrarse</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section id="inicio" class="uk-section hero">
+    <div class="uk-container">
+      <div class="uk-grid-large uk-flex-middle" uk-grid>
+        <div class="uk-width-1-2@m">
+          <h1 class="uk-heading-medium">Plataforma <span class="brand-underline">súper diseñada</span> con UIkit</h1>
+          <p class="uk-text-lead uk-margin-small-top">Componentes elegantes, animaciones sutiles y utilidades listas para producción.</p>
+          <div class="uk-margin-medium-top">
+            <a class="uk-button uk-button-primary uk-button-large uk-margin-small-right" href="#cursos" style="background:linear-gradient(90deg,var(--brand),var(--brand-2)); border:none;">Explorar</a>
+            <button class="uk-button uk-button-default uk-button-large" uk-toggle="target: #demo-modal"><span uk-icon="play-circle" class="uk-margin-small-right"></span>Ver demo</button>
+          </div>
+          <div class="uk-margin-top uk-text-small uk-text-muted">
+            <span uk-icon="sparkles" class="uk-margin-small-right"></span> Animaciones con <code>uk-scrollspy</code> y <code>uk-animation-*</code>
+          </div>
+        </div>
+        <div class="uk-width-1-2@m">
+          <div class="uk-card uk-card-default uk-card-body glass" uk-scrollspy="cls: uk-animation-slide-left-small">
+            <h3 class="uk-card-title">Resumen</h3>
+            <ul class="uk-list uk-list-divider">
+              <li>Navbar sticky + Offcanvas móvil</li>
+              <li>Cards con imágenes y CTA</li>
+              <li>Tabla responsive en tarjeta</li>
+              <li>Formulario con validación nativa</li>
+            </ul>
+            <a class="uk-button uk-button-text" href="#contacto">Ir a contacto →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARDS / CURSOS -->
+  <section id="cursos" class="uk-section uk-section-default">
+    <div class="uk-container">
+      <div class="uk-flex uk-flex-between uk-flex-middle uk-margin-medium-bottom">
+        <h2 class="uk-h3 uk-margin-remove">Cursos populares</h2>
+        <a class="uk-button uk-button-text" href="#">Ver todos</a>
+      </div>
+
+      <div class="uk-grid-match uk-child-width-1-3@m uk-grid-small" uk-grid uk-scrollspy="target: > div > .reveal; cls: uk-animation-slide-bottom-small; delay: 120">
+        <div>
+          <div class="uk-card uk-card-default uk-card-hover reveal">
+            <div class="uk-card-media-top">
+              <img src="https://picsum.photos/800/480?1" alt="">
+            </div>
+            <div class="uk-card-body">
+              <h3 class="uk-card-title">Extintores</h3>
+              <p>Normas, tipos y uso correcto de extintores.</p>
+              <div class="uk-flex uk-flex-between uk-flex-middle">
+                <span class="uk-badge">300h</span>
+                <a class="uk-button uk-button-primary" href="#" style="background:linear-gradient(90deg,var(--brand),var(--brand-2)); border:none;">Ver más</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="uk-card uk-card-default uk-card-hover reveal">
+            <div class="uk-card-media-top">
+              <img src="https://picsum.photos/800/480?2" alt="">
+            </div>
+            <div class="uk-card-body">
+              <h3 class="uk-card-title">Seguridad Industrial</h3>
+              <p>Prevención de riesgos y protocolos críticos.</p>
+              <div class="uk-flex uk-flex-between uk-flex-middle">
+                <span class="uk-badge">240h</span>
+                <a class="uk-button uk-button-primary" href="#" style="background:linear-gradient(90deg,var(--brand),var(--brand-2)); border:none;">Ver más</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="uk-card uk-card-default uk-card-hover reveal">
+            <div class="uk-card-media-top">
+              <img src="https://picsum.photos/800/480?3" alt="">
+            </div>
+            <div class="uk-card-body">
+              <h3 class="uk-card-title">Primeros Auxilios</h3>
+              <p>Actuación inicial ante emergencias.</p>
+              <div class="uk-flex uk-flex-between uk-flex-middle">
+                <span class="uk-badge">180h</span>
+                <a class="uk-button uk-button-primary" href="#" style="background:linear-gradient(90deg,var(--brand),var(--brand-2)); border:none;">Ver más</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla dentro de card -->
+      <div class="uk-card uk-card-default uk-margin-large-top">
+        <div class="uk-card-header">
+          <h3 class="uk-card-title uk-margin-remove">Últimos certificados</h3>
+        </div>
+        <div class="uk-card-body uk-overflow-auto">
+          <table class="uk-table uk-table-divider uk-table-hover uk-table-middle uk-table-responsive">
+            <thead>
+              <tr><th>#</th><th>Alumno</th><th>Curso</th><th>Fecha</th><th></th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td><td>Victor Sanchez</td><td>Extintores</td><td>12/04/2025</td>
+                <td><a class="uk-button uk-button-text" href="#"><span uk-icon="download"></span> Descargar</a></td>
+              </tr>
+              <tr>
+                <td>2</td><td>Arnold Flores</td><td>Seguridad Industrial</td><td>10/04/2025</td>
+                <td><a class="uk-button uk-button-text" href="#"><span uk-icon="download"></span> Descargar</a></td>
+              </tr>
+              <tr>
+                <td>3</td><td>Maely</td><td>Primeros Auxilios</td><td>08/04/2025</td>
+                <td><a class="uk-button uk-button-text" href="#"><span uk-icon="download"></span> Descargar</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="uk-card-footer">
+          <ul class="uk-pagination uk-flex-right" uk-margin>
+            <li><a href="#"><span uk-pagination-previous></span></a></li>
+            <li class="uk-active"><span>1</span></li>
+            <li><a href="#">2</a></li>
+            <li><a href="#"><span uk-pagination-next></span></a></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="uk-section uk-section-muted">
+    <div class="uk-container">
+      <div class="uk-grid-large" uk-grid>
+        <div class="uk-width-1-2@m">
+          <h2 class="uk-h3">Contacto</h2>
+          <p>¿Tienes dudas? Escríbenos y te respondemos pronto.</p>
+          <ul class="uk-list uk-list-striped uk-margin-small-top">
+            <li><span uk-icon="mail" class="uk-margin-small-right"></span> soporte@a1.com</li>
+            <li><span uk-icon="receiver" class="uk-margin-small-right"></span> +51 900 000 000</li>
+            <li><span uk-icon="location" class="uk-margin-small-right"></span> Puno, Perú</li>
+          </ul>
+        </div>
+        <div class="uk-width-1-2@m">
+          <form class="uk-form-stacked">
+            <div class="uk-margin">
+              <label class="uk-form-label">Nombre</label>
+              <div class="uk-form-controls">
+                <input class="uk-input" placeholder="Tu nombre" required>
+              </div>
+            </div>
+            <div class="uk-margin">
+              <label class="uk-form-label">Correo</label>
+              <div class="uk-form-controls">
+                <input class="uk-input" type="email" placeholder="tucorreo@dominio.com" required>
+              </div>
+            </div>
+            <div class="uk-margin">
+              <label class="uk-form-label">Mensaje</label>
+              <div class="uk-form-controls">
+                <textarea class="uk-textarea" rows="4" placeholder="Cuéntanos tu consulta" required></textarea>
+              </div>
+            </div>
+            <div class="uk-margin">
+              <button class="uk-button uk-button-primary" style="background:linear-gradient(90deg,var(--brand),var(--brand-2)); border:none;">
+                Enviar
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="uk-card uk-card-primary uk-card-body uk-margin-large-top" style="background:linear-gradient(90deg,var(--brand),var(--brand-2));">
+        <div class="uk-grid-small uk-flex-middle" uk-grid>
+          <div class="uk-width-expand">
+            <h3 class="uk-margin-remove">¿Listo para empezar?</h3>
+            <p class="uk-margin-remove">Crea tu cuenta y gestiona tus cursos y certificados.</p>
+          </div>
+          <div class="uk-width-auto">
+            <a class="uk-button uk-button-default uk-light" href="#">Crear cuenta</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer uk-section uk-section-small">
+    <div class="uk-container uk-text-center uk-text-meta">
+      <a href="#inicio" uk-totop class="uk-icon-link uk-margin-small-right" uk-tooltip="title: Volver arriba"></a>
+      <span>© A1 · UIkit demo</span>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div id="demo-modal" uk-modal>
+    <div class="uk-modal-dialog uk-modal-body">
+      <button class="uk-modal-close-default" type="button" uk-close></button>
+      <h3 class="uk-modal-title">Demo UIkit</h3>
+      <p>Modal elegante, sin dependencias extras. Perfecto para monolitos por CDN.</p>
+      <p class="uk-text-right">
+        <button class="uk-button uk-button-default uk-modal-close" type="button">Cerrar</button>
+        <button class="uk-button uk-button-primary" type="button" style="background:linear-gradient(90deg,var(--brand),var(--brand-2)); border:none;">Aceptar</button>
+      </p>
+    </div>
+  </div>
+
+</body>
+</html>

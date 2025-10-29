@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Demo · Milligram</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Milligram -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/milligram@1.4.1/dist/milligram.min.css">
+  <style>
+    body { margin-top: 1rem; }
+    .hero { padding: 3rem 0 2rem; background: linear-gradient(180deg,#eef2ff,transparent); }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap:1rem; }
+    .card { border:1px solid #e6e6e6; border-radius:.5rem; padding:1rem; background:#fff; }
+    .card img { width:100%; height:160px; object-fit:cover; border-radius:.3rem; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- NAV simple -->
+    <nav class="clearfix">
+      <a class="button button-clear" href="#"><strong>A1</strong></a>
+      <a class="button button-clear float-right" href="#">Contacto</a>
+      <a class="button button-clear float-right" href="#">Cursos</a>
+      <a class="button button-clear float-right" href="#">Inicio</a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <h1>Plataforma con Milligram</h1>
+      <p>Micro framework muy ligero y minimal.</p>
+      <a class="button" href="#">Explorar</a>
+      <a class="button button-outline" href="#">Registrarse</a>
+    </section>
+
+    <!-- CARDS -->
+    <section>
+      <h3>Populares</h3>
+      <div class="grid">
+        <article class="card">
+          <img src="https://picsum.photos/640/360?4" alt="">
+          <h4>Extintores</h4>
+          <p>Normas y uso correcto.</p>
+          <a class="button button-outline">Ver más</a>
+        </article>
+        <article class="card">
+          <img src="https://picsum.photos/640/360?5" alt="">
+          <h4>Seguridad</h4>
+          <p>Prevención y protocolos.</p>
+          <a class="button button-outline">Ver más</a>
+        </article>
+        <article class="card">
+          <img src="https://picsum.photos/640/360?6" alt="">
+          <h4>Primeros Auxilios</h4>
+          <p>Actuación inicial.</p>
+          <a class="button button-outline">Ver más</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- TABLA -->
+    <section>
+      <h3>Últimos certificados</h3>
+      <table>
+        <thead><tr><th>#</th><th>Alumno</th><th>Curso</th><th>Fecha</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Victor Sanchez</td><td>Extintores</td><td>12/04/2025</td></tr>
+          <tr><td>2</td><td>Arnold Flores</td><td>Seguridad</td><td>10/04/2025</td></tr>
+          <tr><td>3</td><td>Maely</td><td>Primeros Auxilios</td><td>08/04/2025</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- FORM -->
+    <section>
+      <h3>Contacto</h3>
+      <form>
+        <div class="row">
+          <div class="column">
+            <label>Nombre
+              <input placeholder="Tu nombre">
+            </label>
+          </div>
+          <div class="column">
+            <label>Correo
+              <input type="email" placeholder="tucorreo@dominio.com">
+            </label>
+          </div>
+        </div>
+        <label>Mensaje
+          <textarea rows="3" placeholder="Cuéntanos tu consulta"></textarea>
+        </label>
+        <button class="button">Enviar</button>
+      </form>
+    </section>
+
+    <footer>
+      <small>A1 · Milligram demo.</small>
+    </footer>
+  </main>
+</body>
+</html>

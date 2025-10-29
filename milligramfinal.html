@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>A1 · Milligram Pro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Milligram -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/milligram@1.4.1/dist/milligram.min.css">
+  <!-- Iconos (Remix Icons) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css">
+  <style>
+    :root{
+      --brand:#7c3aed; --brand2:#2563eb; --text:#1f2937; --muted:#6b7280; --border:#e5e7eb;
+    }
+    @media (prefers-color-scheme: dark){
+      :root{ --text:#e6e7eb; --muted:#9aa1aa; --border:#2a2f3a; }
+      body{ background:#0f1115; }
+      .card, table, .glass{ background:#14171d; color:var(--text); }
+      thead{ background:#1a1f28; }
+    }
+    body{ color:var(--text); }
+    .container { max-width: 1120px; }
+
+    /* NAVBAR sticky */
+    .nav-wrap{
+      position: sticky; top:0; z-index:100; backdrop-filter: blur(8px);
+      background: color-mix(in oklab, white 80%, transparent);
+      border-bottom:1px solid var(--border);
+    }
+    @media (prefers-color-scheme: dark){
+      .nav-wrap{ background: color-mix(in oklab, #0f1115 70%, transparent); }
+    }
+    .nav{
+      display:flex; align-items:center; gap:1rem; padding:.75rem 0;
+    }
+    .nav .spacer{ margin-left:auto; }
+    .btn-primary{
+      background: linear-gradient(90deg,var(--brand),var(--brand2)); color:#fff; border:none;
+      box-shadow: 0 4px 18px rgba(124,58,237,.25);
+    }
+    .btn-ghost{ border:1px solid var(--border); color:var(--text); background:transparent; }
+    .badge{ display:inline-block; padding:.2rem .55rem; border-radius:999px; font-size:.75rem; color:#fff;
+      background:linear-gradient(90deg,var(--brand),var(--brand2));
+    }
+
+    /* HERO */
+    .hero{
+      padding: 4rem 0 3rem;
+      background:
+        radial-gradient(1200px 400px at 0% -10%, rgba(124,58,237,.15), transparent),
+        radial-gradient(900px 360px at 100% -5%, rgba(37,99,235,.12), transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .lead{ color:var(--muted); max-width: 60ch; }
+
+    /* GRID & CARDS */
+    .grid{ display:grid; gap:1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .card{
+      border:1px solid var(--border); border-radius: .8rem; padding:1rem; background:#fff;
+      transition: transform .15s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .card:hover{ transform: translateY(-2px); box-shadow:0 10px 24px rgba(0,0,0,.08); border-color: color-mix(in oklab, var(--brand) 30%, var(--border)); }
+    .card img{ width:100%; height:170px; object-fit:cover; border-radius:.6rem; }
+
+    /* TABLE */
+    .table-wrap{ overflow:auto; border:1px solid var(--border); border-radius:.6rem; }
+    table{ margin:0; width:100%; }
+    thead{ background:#f7f7fb; }
+    th, td{ white-space:nowrap; }
+
+    /* GLASS panel */
+    .glass{
+      border:1px solid var(--border); border-radius:.8rem; padding:1.2rem;
+      background: color-mix(in oklab, white 80%, transparent);
+    }
+
+    /* MODAL */
+    .modal-backdrop{
+      position:fixed; inset:0; display:none; place-items:center; background:rgba(0,0,0,.45);
+    }
+    .modal-backdrop.active{ display:grid; }
+    .modal{
+      width:min(520px, 92vw); border:1px solid var(--border); border-radius:.9rem; padding:1.25rem; background:#fff;
+      box-shadow:0 30px 60px rgba(0,0,0,.25);
+    }
+    @media (prefers-color-scheme: dark){ .modal{ background:#14171d; } }
+
+    /* TOAST */
+    .toast{
+      position:fixed; right:16px; bottom:16px; display:none; padding:.7rem .9rem; border-radius:.6rem; color:#fff;
+      background:linear-gradient(90deg,var(--brand),var(--brand2)); box-shadow:0 8px 24px rgba(0,0,0,.25); z-index:120;
+    }
+    .toast.show{ display:block; animation: fadein .2s ease, slideup .25s ease; }
+    @keyframes slideup{ from{ transform: translateY(6px); } to{ transform: translateY(0); } }
+    @keyframes fadein{ from{ opacity:.6; } to{ opacity:1; } }
+
+    /* SMALL UTILS */
+    .muted{ color:var(--muted); } .mb0{ margin-bottom:0 } .mt2{ margin-top:2rem } .mt3{ margin-top:3rem }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <div class="nav-wrap">
+    <div class="container">
+      <nav class="nav">
+        <a href="#" class="mb0" style="font-weight:700;">A1</a>
+        <a href="#inicio">Inicio</a>
+        <a href="#cursos">Cursos</a>
+        <a href="#contacto">Contacto</a>
+        <span class="spacer"></span>
+        <span class="badge">Nuevo</span>
+        <a class="button btn-ghost" href="#"><i class="ri-user-line"></i></a>
+        <a class="button btn-primary" href="#"><i class="ri-flashlight-line"></i>&nbsp;Registrarse</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header id="inicio" class="hero">
+    <div class="container">
+      <h1 style="margin-bottom:.5rem;">Plataforma <span style="background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent;">Milligram</span> premium</h1>
+      <p class="lead">Framework ultraligero con un diseño llevado al siguiente nivel: gradientes, glass panels, micro-animaciones y silencio visual.</p>
+      <p>
+        <a class="button btn-primary" href="#cursos"><i class="ri-rocket-line"></i>&nbsp;Explorar</a>
+        <a class="button btn-ghost" href="#" id="openModal"><i class="ri-play-circle-line"></i>&nbsp;Ver demo</a>
+      </p>
+
+      <div class="grid" style="margin-top:1.4rem;">
+        <div class="glass">
+          <h4 class="mb0">Resumen</h4>
+          <ul>
+            <li>Navbar sticky + dark mode auto</li>
+            <li>Cards animadas</li>
+            <li>Tabla responsive</li>
+            <li>Formulario limpio</li>
+            <li>Modal + Toast</li>
+          </ul>
+          <a href="#contacto" class="muted">Ir a contacto →</a>
+        </div>
+        <div class="glass">
+          <h4 class="mb0">Rendimiento</h4>
+          <p class="muted">Sólo Milligram + un CSS mínimo. Ideal para monolitos con CDN.</p>
+          <p class="mb0"><i class="ri-speed-up-line"></i> Carga rápida</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- CARDS -->
+    <section id="cursos" class="mt3">
+      <h3>Cursos populares</h3>
+      <div class="grid">
+        <article class="card">
+          <img src="https://picsum.photos/800/480?11" alt="">
+          <h4>Extintores</h4>
+          <p class="muted">Normas, tipos y uso correcto.</p>
+          <p><a class="button btn-ghost" href="#"><i class="ri-eye-line"></i>&nbsp;Ver más</a></p>
+        </article>
+        <article class="card">
+          <img src="https://picsum.photos/800/480?12" alt="">
+          <h4>Seguridad Industrial</h4>
+          <p class="muted">Prevención de riesgos y protocolos.</p>
+          <p><a class="button btn-ghost" href="#"><i class="ri-eye-line"></i>&nbsp;Ver más</a></p>
+        </article>
+        <article class="card">
+          <img src="https://picsum.photos/800/480?13" alt="">
+          <h4>Primeros Auxilios</h4>
+          <p class="muted">Actuación inicial ante emergencias.</p>
+          <p><a class="button btn-ghost" href="#"><i class="ri-eye-line"></i>&nbsp;Ver más</a></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TABLE -->
+    <section class="mt3">
+      <h3>Últimos certificados</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Alumno</th><th>Curso</th><th>Fecha</th><th></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Victor Sanchez</td><td>Extintores</td><td>12/04/2025</td><td><a href="#" onclick="showToast('Descarga iniciada')"><i class="ri-download-2-line"></i> Descargar</a></td></tr>
+            <tr><td>2</td><td>Arnold Flores</td><td>Seguridad Industrial</td><td>10/04/2025</td><td><a href="#" onclick="showToast('Descarga iniciada')"><i class="ri-download-2-line"></i> Descargar</a></td></tr>
+            <tr><td>3</td><td>Maely</td><td>Primeros Auxilios</td><td>08/04/2025</td><td><a href="#" onclick="showToast('Descarga iniciada')"><i class="ri-download-2-line"></i> Descargar</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FORM -->
+    <section id="contacto" class="mt3">
+      <h3>Contacto</h3>
+      <form onsubmit="event.preventDefault(); showToast('¡Mensaje enviado!')">
+        <div class="row">
+          <div class="column">
+            <label>Nombre
+              <input placeholder="Tu nombre" required>
+            </label>
+          </div>
+          <div class="column">
+            <label>Correo
+              <input type="email" placeholder="tucorreo@dominio.com" required>
+            </label>
+          </div>
+        </div>
+        <label>Mensaje
+          <textarea rows="3" placeholder="Cuéntanos tu consulta" required></textarea>
+        </label>
+        <button class="button btn-primary" type="submit"><i class="ri-send-plane-2-line"></i>&nbsp;Enviar</button>
+      </form>
+    </section>
+
+    <!-- CTA -->
+    <section class="mt3">
+      <div class="glass" style="display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+        <div>
+          <h4 class="mb0">¿Listo para empezar?</h4>
+          <p class="muted">Crea tu cuenta y gestiona tus cursos y certificados.</p>
+        </div>
+        <p class="mb0">
+          <a class="button btn-primary" href="#"><i class="ri-sparkling-2-line"></i>&nbsp;Crear cuenta</a>
+        </p>
+      </div>
+    </section>
+
+    <footer class="mt3" style="border-top:1px solid var(--border); padding:1rem 0;">
+      <p class="muted mb0">© A1 · Milligram Pro</p>
+    </footer>
+  </main>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h4 id="modalTitle" style="margin-top:0">Demo Milligram</h4>
+      <p class="muted">Modal liviano con una pizca de JS nativo. Perfecto para monolitos.</p>
+      <p style="display:flex; gap:.5rem; justify-content:flex-end; margin-bottom:0;">
+        <button class="button btn-ghost" id="closeModal">Cerrar</button>
+        <button class="button btn-primary" onclick="showToast('Acción confirmada'); closeModal()">Aceptar</button>
+      </p>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast">Listo</div>
+
+  <script>
+    // Modal
+    const modal = document.getElementById('modal');
+    const openModalBtn = document.getElementById('openModal');
+    const closeModalBtn = document.getElementById('closeModal');
+    function openModal(){ modal.classList.add('active'); }
+    function closeModal(){ modal.classList.remove('active'); }
+    openModalBtn?.addEventListener('click', openModal);
+    closeModalBtn?.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e)=>{ if(e.target === modal) closeModal(); });
+
+    // Toast
+    function showToast(text){
+      const toast = document.getElementById('toast');
+      toast.textContent = text || 'Hecho';
+      toast.classList.add('show');
+      setTimeout(()=> toast.classList.remove('show'), 2200);
+    }
+  </script>
+</body>
+</html>

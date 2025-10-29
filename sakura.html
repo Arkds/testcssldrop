@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Demo · Sakura.css</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Sakura.css -->
+  <link rel="stylesheet" href="https://unpkg.com/sakura.css/css/sakura.css" />
+  <style>
+    .grid { display:grid; gap:1rem; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); }
+    header { margin: 1rem 0 2rem; }
+    .card { border:1px solid rgba(0,0,0,.12); border-radius:.5rem; padding:1rem; background:#fff; }
+    .muted { opacity:.75; }
+    img { width:100%; height:auto; border-radius:.3rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 style="margin-bottom:.25rem;">A1</h1>
+    <p class="muted">UI simple con Sakura.css (classless).</p>
+    <p>
+      <a href="#">Inicio</a> ·
+      <a href="#">Cursos</a> ·
+      <a href="#">Contacto</a>
+    </p>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section>
+      <h2>Plataforma minimal</h2>
+      <p>Diseño liviano y agradable a la lectura.</p>
+    </section>
+
+    <!-- CARDS -->
+    <section>
+      <h2>Populares</h2>
+      <div class="grid">
+        <article class="card">
+          <img src="https://picsum.photos/800/480?7" alt="">
+          <h3>Extintores</h3>
+          <p>Uso correcto y normas.</p>
+          <p><a href="#">Ver más</a></p>
+        </article>
+        <article class="card">
+          <img src="https://picsum.photos/800/480?8" alt="">
+          <h3>Seguridad</h3>
+          <p>Prevención y protocolos.</p>
+          <p><a href="#">Ver más</a></p>
+        </article>
+        <article class="card">
+          <img src="https://picsum.photos/800/480?9" alt="">
+          <h3>Primeros Auxilios</h3>
+          <p>Actuación inicial.</p>
+          <p><a href="#">Ver más</a></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TABLA -->
+    <section>
+      <h2>Últimos certificados</h2>
+      <table>
+        <thead><tr><th>#</th><th>Alumno</th><th>Curso</th><th>Fecha</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Victor Sanchez</td><td>Extintores</td><td>12/04/2025</td></tr>
+          <tr><td>2</td><td>Arnold Flores</td><td>Seguridad</td><td>10/04/2025</td></tr>
+          <tr><td>3</td><td>Maely</td><td>Primeros Auxilios</td><td>08/04/2025</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- FORM -->
+    <section>
+      <h2>Contacto</h2>
+      <form>
+        <label>Nombre
+          <input name="name" placeholder="Tu nombre" />
+        </label>
+        <label>Correo
+          <input type="email" name="email" placeholder="tucorreo@dominio.com" />
+        </label>
+        <label>Mensaje
+          <textarea rows="3" placeholder="Cuéntanos tu consulta"></textarea>
+        </label>
+        <button>Enviar</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p><small>A1 · Sakura.css demo.</small></p>
+  </footer>
+</body>
+</html>
